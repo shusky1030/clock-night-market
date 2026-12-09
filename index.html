@@ -314,7 +314,8 @@ textarea{width:100%;min-height:120px;font:14px/1.5 ui-monospace,monospace;border
 .wslabel{color:var(--paper);font-weight:900;font-size:18px}
 .ws-page{flex:none;width:794px;height:1123px;background:#fff;color:#111;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:40px 48px;box-sizing:border-box;overflow:hidden;font-family:"DFKai-SB","BiauKai","標楷體","Noto Sans TC",serif;text-align:left}
 .ws-title{text-align:center;font-size:30px;font-weight:700;margin:0 0 10px}
-.ws-name{display:flex;justify-content:space-between;font-size:18px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px}
+.ws-sub{font-weight:700}
+.ws-name{display:flex;justify-content:space-between;align-items:flex-end;font-size:20px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px}
 .ws-h{font-size:19px;font-weight:700;height:36px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ws-row{display:grid;gap:10px;margin-bottom:10px}
 .ws-cell{border:1.5px solid #9A9A9A;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
@@ -932,8 +933,11 @@ const WST=[
   {k:"after",g:"經過時間",nm:"幾小時（30 分鐘）以後",ins:"看鐘面，回答問題。",def:0}
 ];
 const WSKEY="clock-night-market-sheet";
-let WS=Object.assign({title:"幾時幾分 學習單",cols:2,nums:false,key:true,mix:false,counts:Object.fromEntries(WST.map(x=>[x.k,x.def]))},lsGet(WSKEY)||{});
+let WS=Object.assign({title:"雲林縣虎尾國小學習教室數學學習單",sub:"單元八-幾時幾分",fields:{name:true,seat:false,cls:false,date:false},cols:2,nums:false,key:true,mix:false,counts:Object.fromEntries(WST.map(x=>[x.k,x.def]))},lsGet(WSKEY)||{});
+if(WS.title==="幾時幾分 學習單")WS.title="雲林縣虎尾國小學習教室數學學習單";if(WS.sub==null)WS.sub="單元八-幾時幾分";if(!WS.fields)WS.fields={name:true,seat:false,cls:false,date:false};
 let wsItems=null,wsBusy="",wsMsg="";
+const WSF=[["cls","班級"],["seat","座號"],["name","姓名"],["date","日期"]];
+function wsFieldText(){return WSF.filter(([k])=>WS.fields[k]).map(([k,n])=>n+"："+(k==="name"?"＿＿＿＿＿＿＿＿":"＿＿＿＿")).join("　　");}
 function wsSave(){const o=Object.assign({},WS);lsSet(WSKEY,o);}
 const CNUM="一二三四五六七八九十";
 /* printer-friendly clock: black on white, no colours; hands:false gives an empty face to draw on */
@@ -983,7 +987,7 @@ function wsArtHTML(it,key){const {S}=wsDims();const art=key&&it.keyArt?it.keyArt
   const one=a=>{const w=Math.round(a.dig?S*a.w:S*a.w),h=Math.round(a.dig?w*90/220:w);return `<div>${`<img src="${wsPng[a.svg]||""}" width="${w}" height="${h}" alt="">`}${a.cap?`<div class="cap">${a.cap}</div>`:""}</div>`;};
   return it.stack?`<div style="display:flex;flex-direction:column;align-items:center;gap:8px">${art.map(one).join("")}</div>`:art.map(one).join("");}
 function wsPagesHTML(key){if(!wsItems)return "";const {cols}=wsDims();const meta=k=>WST.find(x=>x.k===k);
-  return wsLayout(wsItems,key).map((pg,pi)=>`<div class="ws-page">${pi===0?`<div class="ws-title">${esc(WS.title)}${key?"（解答）":""}</div><div class="ws-name"><span>班級：＿＿＿＿</span><span>座號：＿＿＿</span><span>姓名：＿＿＿＿＿＿</span><span>日期：＿＿＿＿＿</span></div>`:""}
+  return wsLayout(wsItems,key).map((pg,pi)=>`<div class="ws-page">${pi===0?`<div class="ws-title">${esc(WS.title)}</div><div class="ws-name"><span class="ws-sub">${esc(WS.sub)}${key?"（解答）":""}</span><span>${esc(wsFieldText())}</span></div>`:""}
   ${pg.map(b=>b.h?`<div class="ws-h">${esc(b.h)}</div>`:`<div class="ws-row" style="grid-template-columns:repeat(${cols},1fr);height:${b.hgt-10}px">${b.row.map(it=>{const sub=(WS.mix?meta(it.k).ins+" ":"")+it.sub;
     const ans=key?(it.ans||(it.keyArt?"":"")):it.blank;return `<div class="ws-cell"><div class="ws-top"><b>(${it.no})</b> ${esc(sub)}</div><div class="ws-art">${wsArtHTML(it,key)}</div><div class="ws-blank ${key?"key":""}">${esc(ans)}</div></div>`;}).join("")}</div>`).join("")}</div>`).join("");}
 async function wsGenerate(){wsItems=wsBuild();const svgs=new Set();wsItems.forEach(it=>{it.art.concat(it.keyArt||[]).forEach(a=>svgs.add(a.svg));});await Promise.all([...svgs].map(wsToPng));wsMsg="";render();}
@@ -992,7 +996,9 @@ function rSheet(){
   let h=`<div class="bar"><button class="icon-btn" data-act="ws-back" aria-label="回老師設定">↩</button><h2 style="font-size:28px">🖨️ 學習單</h2><div class="spacer"></div><span class="sub">共 <b class="num">${wsTotal()}</b> 題</span></div>
   <div class="panel"><h3>1. 選題目類型和題數</h3><div class="wsset">${groups.map(g=>`<div class="wsgroup"><h4>${g}</h4>${WST.filter(x=>x.g===g).map(x=>{const n=WS.counts[x.k]||0;return `<div class="wsrow ${n?"on":""}"><span class="nm">${x.nm}</span><button data-act="ws-cnt" data-k="${x.k}" data-d="-1" aria-label="減少">−</button><span class="n">${n}</span><button data-act="ws-cnt" data-k="${x.k}" data-d="1" aria-label="增加">＋</button></div>`;}).join("")}</div>`).join("")}</div></div>
   <div class="panel"><h3>2. 版面</h3>
-   <div class="field"><label for="ws-title">標題</label><input type="text" id="ws-title" value="${esc(WS.title)}" maxlength="30"></div>
+   <div class="field"><label for="ws-title">標題</label><input type="text" id="ws-title" value="${esc(WS.title)}" maxlength="40" style="min-width:min(100%,420px)"></div>
+   <div class="field"><label for="ws-sub">單元名稱</label><input type="text" id="ws-sub" value="${esc(WS.sub)}" maxlength="30"></div>
+   <div class="field"><span class="lb">學生填寫欄</span>${WSF.map(([k,n])=>chip(WS.fields[k],"ws-field",`data-k="${k}"`,n)).join("")}</div>
    <div class="field"><span class="lb">每列題數</span>${chip(WS.cols===2,"ws-cols",'data-v="2"',"2 題（鐘面大）")}${chip(WS.cols===3,"ws-cols",'data-v="3"',"3 題（題數多）")}</div>
    <div class="field"><span class="lb">題目順序</span>${chip(!WS.mix,"ws-mix",'data-v="0"',"依類型分大題")}${chip(WS.mix,"ws-mix",'data-v="1"',"全部打散")}</div>
    <div class="field"><span class="lb">鐘面外圈 1–60</span>${chip(!WS.nums,"ws-nums",'data-v="0"',"不加")}${chip(WS.nums,"ws-nums",'data-v="1"',"加上（給需要支持的學生）")}</div>
@@ -1009,7 +1015,7 @@ async function needLib(k,ok){if(ok())return;for(const u of LIBS[k]){try{await lo
 async function saveFile(name,blob){
   if(!STANDALONE){const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:name,data:blob});return;}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
-function wsFileName(ext){return (WS.title||"學習單").replace(/[\\/:*?"<>|]/g,"")+"."+ext;}
+function wsFileName(ext){return ([WS.title,WS.sub].filter(Boolean).join("_")||"學習單").replace(/[\\/:*?"<>|]/g,"")+"."+ext;}
 async function wsExport(kind){
   if(wsBusy)return;wsBusy=kind==="pdf"?"正在製作 PDF，請稍等…":"正在製作 Word 檔，請稍等…";wsMsg="";render();
   try{const blob=kind==="pdf"?await wsPdf():await wsDocx();await saveFile(wsFileName(kind==="pdf"?"pdf":"docx"),blob);wsMsg=kind==="pdf"?"PDF 已下載。":"Word 檔已下載。";}
@@ -1032,8 +1038,8 @@ async function wsDocx(){await needLib("docx",()=>window.docx&&window.docx.Packer
       if(art.some(a=>a.cap))ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,children:[R(art.map(a=>a.cap||"").join("　　　　　　"),{size:22})]}));}
     const ans=key?it.ans:it.blank;ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,spacing:{before:120,after:80},children:[R(ans||" ",key?{size:28,bold:true,color:"D0021B"}:{size:28})]}));
     return new X.TableCell({children:ps,borders:{top:B,bottom:B,left:B,right:B},margins:{top:100,bottom:100,left:120,right:120},width:{size:Math.floor(100/cols),type:X.WidthType.PERCENTAGE}});};
-  const body=key=>{const out=[new X.Paragraph({alignment:X.AlignmentType.CENTER,spacing:{after:160},children:[R(WS.title+(key?"（解答）":""),{bold:true,size:40})]}),
-      new X.Paragraph({spacing:{after:240},children:[R("班級：＿＿＿＿　　座號：＿＿＿　　姓名：＿＿＿＿＿＿　　日期：＿＿＿＿＿",{size:26})]})];
+  const body=key=>{const out=[new X.Paragraph({alignment:X.AlignmentType.CENTER,spacing:{after:160},children:[R(WS.title,{bold:true,size:36})]}),
+      new X.Paragraph({spacing:{after:240},tabStops:[{type:X.TabStopType.RIGHT,position:10206}],border:{bottom:{style:X.BorderStyle.SINGLE,size:12,color:"111111",space:4}},children:[R(WS.sub+(key?"（解答）":""),{bold:true,size:28}),R("\t"+wsFieldText(),{size:28})]})];
     let rows=[];const flush=()=>{if(rows.length){out.push(new X.Table({rows,width:{size:100,type:X.WidthType.PERCENTAGE}}));out.push(new X.Paragraph({children:[R("",{size:12})]}));rows=[];}};
     wsLayout(wsItems,key).forEach(pg=>pg.forEach(b=>{if(b.h){flush();out.push(new X.Paragraph({spacing:{before:160,after:100},keepNext:true,children:[R(b.h,{bold:true,size:28})]}));}
       else{const cs=[];for(let i=0;i<cols;i++)cs.push(cell(b.row[i],key));rows.push(new X.TableRow({children:cs,cantSplit:true}));}}));
@@ -1042,13 +1048,14 @@ async function wsDocx(){await needLib("docx",()=>window.docx&&window.docx.Packer
   const sections=[{properties:props,children:body(false)}];if(WS.key)sections.push({properties:props,children:body(true)});
   return await X.Packer.toBlob(new X.Document({creator:"時鐘夜市",title:WS.title,styles:{default:{document:{run:{font:F}}}},sections}));}
 function wsAct(a,el){
-  const ti=document.getElementById("ws-title");if(ti)WS.title=ti.value.trim()||"幾時幾分 學習單";
+  const ti=document.getElementById("ws-title");if(ti)WS.title=ti.value.trim();const su=document.getElementById("ws-sub");if(su)WS.sub=su.value.trim();
   switch(a){
     case "ws-back":wsSave();go("teacher");return;
     case "ws-cnt":{const k=el.dataset.k;WS.counts[k]=Math.max(0,Math.min(12,(WS.counts[k]||0)+(+el.dataset.d)));break;}
     case "ws-cols":WS.cols=+el.dataset.v;if(wsItems){wsSave();render();return;}break;
     case "ws-mix":WS.mix=el.dataset.v==="1";if(wsItems){wsItems=WS.mix?shuffle(wsItems):WST.flatMap(x=>wsItems.filter(it=>it.k===x.k));wsItems.forEach((it,i)=>it.no=i+1);}break;
     case "ws-nums":WS.nums=el.dataset.v==="1";break;
+    case "ws-field":WS.fields[el.dataset.k]=!WS.fields[el.dataset.k];break;
     case "ws-key":WS.key=el.dataset.v==="1";break;
     case "ws-gen":if(!wsTotal()){wsMsg="請至少選 1 題。";render();return;}wsSave();sfx.tap();wsGenerate();return;
     case "ws-docx":wsSave();wsExport("docx");return;
