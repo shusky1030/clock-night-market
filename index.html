@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><meta charset="utf-8">
+<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
 <title>時鐘夜市</title>
 <meta name="claude:search" content="以台灣夜市為主題的國小二年級「幾時幾分」時鐘學習遊戲。學生在時鐘學堂學長針短針與先看時針再看分針，再到撈金魚、套圈圈、小吃攤、鐘錶攤闖關，撥動時鐘或把時鐘改寫成電子鐘。另有可操作的大時鐘，可顯示 1 到 60 分鐘刻度，老師可設定名單並查看學習紀錄。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -300,6 +301,38 @@ textarea{width:100%;min-height:120px;font:14px/1.5 ui-monospace,monospace;border
 .bigpanel .setpad{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bigread{text-align:left}
 
+/* worksheet maker */
+.wsset{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.wsgroup{background:var(--paper-2,#FFF8EA);border-radius:14px;padding:10px 12px;color:var(--ink)}
+.wsgroup h4{margin:0 0 6px;font-size:17px}
+.wsrow{display:flex;align-items:center;gap:8px;padding:4px 0;font-weight:700;font-size:16px}
+.wsrow .nm{flex:1}
+.wsrow button{width:34px;height:34px;border-radius:10px;font-size:20px;font-weight:900;background:#fff;box-shadow:0 2px 0 var(--off)}
+.wsrow .n{min-width:26px;text-align:center;font-family:var(--f-num);font-size:18px}
+.wsrow.on .nm{color:var(--lantern-deep)}
+.wsout{display:flex;flex-direction:column;align-items:center;gap:18px;overflow-x:auto;padding:10px 0 30px}
+.wslabel{color:var(--paper);font-weight:900;font-size:18px}
+.ws-page{flex:none;width:794px;height:1123px;background:#fff;color:#111;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:40px 48px;box-sizing:border-box;overflow:hidden;font-family:"DFKai-SB","BiauKai","標楷體","Noto Sans TC",serif;text-align:left}
+.ws-title{text-align:center;font-size:30px;font-weight:700;margin:0 0 10px}
+.ws-name{display:flex;justify-content:space-between;font-size:18px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px}
+.ws-h{font-size:19px;font-weight:700;height:36px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-row{display:grid;gap:10px;margin-bottom:10px}
+.ws-cell{border:1.5px solid #9A9A9A;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
+.ws-top{align-self:stretch;font-size:18px;min-height:26px}
+.ws-art{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.ws-art img{display:block}
+.ws-art .cap{font-size:14px;text-align:center}
+.ws-blank{font-size:20px;min-height:34px;line-height:34px;white-space:nowrap}
+.ws-blank.key{color:#D0021B;font-weight:700}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden!important}
+  .wsout,.wsout *{visibility:visible!important}
+  .wsout{position:absolute;left:0;top:0;padding:0;gap:0;overflow:visible}
+  .wslabel{display:none}
+  .ws-page{box-shadow:none;page-break-after:always;break-after:page}
+}
+
 /* stall cursors: fishing net, toss ring, skewer */
 .stage{--cur:pointer}
 .stage.st-fish{--cur:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><defs><clipPath id='c'><circle cx='24' cy='24' r='17'/></clipPath></defs><line x1='37' y1='37' x2='60' y2='60' stroke='%235A2A16' stroke-width='8' stroke-linecap='round'/><line x1='37' y1='37' x2='60' y2='60' stroke='%23D9964F' stroke-width='5' stroke-linecap='round'/><circle cx='24' cy='24' r='17' fill='%23ffffff' fill-opacity='.45'/><g clip-path='url(%23c)' stroke='%235A6B8C' stroke-width='1.4'><path d='M0 8L48 56M0 18L38 56M0 28L28 56M8 0L56 48M18 0L56 38M28 0L56 28M48 0L0 48M56 8L8 56M38 0L0 38M56 18L18 56M28 0L0 28M56 28L28 56'/></g><circle cx='24' cy='24' r='18' fill='none' stroke='%23F2473A' stroke-width='4'/></svg>") 24 24,pointer}
@@ -335,7 +368,7 @@ textarea{width:100%;min-height:120px;font:14px/1.5 ui-monospace,monospace;border
 </style>
 
 <div id="app"></div>
-<script type="application/json" id="nm-cfg">{"v":1,"rev":1796705798634,"publishedAt":"2026/12/8 12:56","sound":true,"students":[{"id":"demoA","name":"祐霆","avatar":"🐯","set":{"stalls":["fish","ring","balloon","cake","food","watch"],"n":6,"choices":3,"setQ":true,"hintFirst":false,"autoSpeak":true,"dojoEvery":3,"numsBtn":"free","v2":true,"v3":true}},{"id":"demoB","name":"正濠","avatar":"🐼","set":{"stalls":["fish","ring","balloon","cake","food","watch"],"n":6,"choices":3,"setQ":true,"hintFirst":false,"autoSpeak":true,"dojoEvery":3,"numsBtn":"free","v2":true,"v3":true}},{"id":"mowqywt","name":"偉名","avatar":"🦊","set":{"stalls":["fish","ring","balloon","cake","food","watch"],"n":6,"choices":3,"setQ":true,"hintFirst":false,"autoSpeak":true,"dojoEvery":3,"numsBtn":"free","v2":true,"v3":true}},{"id":"9wyub05","name":"伶芸","avatar":"🐰","set":{"stalls":["fish","ring","balloon","cake","food","watch"],"n":6,"choices":3,"setQ":true,"hintFirst":false,"autoSpeak":true,"dojoEvery":3,"numsBtn":"free","v2":true,"v3":true}}]}</script>
+<script type="application/json" id="nm-cfg">null</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script id="nm-js">
 (function(){
@@ -669,10 +702,10 @@ function hintLines(q,lv){
 /* ---------- screens ---------- */
 function lanterns(n){return `<div class="lanterns" aria-hidden="true">${"<i></i>".repeat(n||9)}</div>`;}
 function render(){
-  if(view==="teacher"&&!isTeacher)view="who";
+  if((view==="teacher"||view==="sheet")&&!isTeacher)view="who";
   if(sid&&!stu()&&view!=="who"&&view!=="teacher"){sid=null;view="who";}
   if(view==="learn"&&(!L||!stu()))view=sid?"map":"who";
-  const fns={who:rWho,map:rMap,play:rPlay,end:rEnd,card:rCard,teacher:rTeacher,learn:rLearn,big:rBig};
+  const fns={who:rWho,map:rMap,play:rPlay,end:rEnd,card:rCard,teacher:rTeacher,learn:rLearn,big:rBig,sheet:rSheet};
   app.innerHTML=(fns[view]||rWho)();
   if(sheet)app.insertAdjacentHTML("beforeend",sheet);
   bindHold();bindDial();
@@ -884,6 +917,147 @@ function rBig(){
   </div></div>`;
 }
 
+/* ---------- 學習單: pick question types, preview A4 pages, export Word (.docx) and PDF ---------- */
+const WST=[
+  {k:"hour",g:"判讀鐘面",nm:"整點鐘",ins:"看鐘面，寫出是幾時。",def:2},
+  {k:"half",g:"判讀鐘面",nm:"半點鐘",ins:"看鐘面，寫出是幾時幾分。",def:2},
+  {k:"min5",g:"判讀鐘面",nm:"幾時幾分（5 分 5 分數）",ins:"寫出是幾時幾分。",def:2},
+  {k:"min1",g:"判讀鐘面",nm:"幾時幾分（1 分 1 分數）",ins:"寫出是幾時幾分。",def:2},
+  {k:"near",g:"判讀鐘面",nm:"快要幾時、幾時多",ins:"寫出「快要幾時」或「幾時多」。",def:0},
+  {k:"draw",g:"畫指針",nm:"畫出指定的時刻",ins:"在鐘面上畫出時針和分針。",def:2},
+  {k:"toDig",g:"數字鐘",nm:"鐘面改寫成數字鐘",ins:"寫成數字鐘的時刻（分鐘寫兩位數）。",def:2},
+  {k:"digRead",g:"數字鐘",nm:"判讀數字鐘",ins:"看數字鐘，寫出是幾時幾分。",def:0},
+  {k:"digDraw",g:"數字鐘",nm:"看數字鐘畫指針",ins:"看數字鐘，在鐘面上畫出時針和分針。",def:0},
+  {k:"elapsed",g:"經過時間",nm:"經過幾小時",ins:"從「開始」到「結束」，經過幾小時？",def:2},
+  {k:"after",g:"經過時間",nm:"幾小時（30 分鐘）以後",ins:"看鐘面，回答問題。",def:0}
+];
+const WSKEY="clock-night-market-sheet";
+let WS=Object.assign({title:"幾時幾分 學習單",cols:2,nums:false,key:true,mix:false,counts:Object.fromEntries(WST.map(x=>[x.k,x.def]))},lsGet(WSKEY)||{});
+let wsItems=null,wsBusy="",wsMsg="";
+function wsSave(){const o=Object.assign({},WS);lsSet(WSKEY,o);}
+const CNUM="一二三四五六七八九十";
+/* printer-friendly clock: black on white, no colours; hands:false gives an empty face to draw on */
+function wsClockSVG(t,o){o=o||{};const pad=o.nums?18:6,vb=`${-pad} ${-pad} ${200+2*pad} ${200+2*pad}`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="400" height="400"><rect x="${-pad}" y="${-pad}" width="${200+2*pad}" height="${200+2*pad}" fill="#fff"/><circle cx="100" cy="100" r="96" fill="#fff" stroke="#111" stroke-width="4"/>`;
+  for(let i=0;i<60;i++){const big=i%5===0;const [x1,y1]=polar(big?80:86,i*6),[x2,y2]=polar(92,i*6);s+=`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#111" stroke-width="${big?3:1.3}"/>`;}
+  for(let n=1;n<=12;n++){const [x,y]=polar(68,n*30);s+=`<text x="${f1(x)}" y="${f1(y+7)}" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111">${n}</text>`;}
+  if(o.nums)for(let i=1;i<=60;i++){const [x,y]=polar(108,i*6);s+=`<text x="${f1(x)}" y="${f1(y+2.4)}" font-family="Arial,Helvetica,sans-serif" font-size="${i%5===0?7.5:6}" font-weight="${i%5===0?700:400}" text-anchor="middle" fill="#444">${i}</text>`;}
+  if(o.hands!==false){const a=handAngles(t);s+=`<line x1="100" y1="100" x2="100" y2="52" stroke="#111" stroke-width="8" stroke-linecap="round" transform="rotate(${f1(a.h)} 100 100)"/><line x1="100" y1="100" x2="100" y2="20" stroke="#111" stroke-width="4" stroke-linecap="round" transform="rotate(${f1(a.m)} 100 100)"/>`;}
+  return s+`<circle cx="100" cy="100" r="5" fill="#111"/></svg>`;}
+function wsDigSVG(t){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="440" height="180"><rect x="3" y="3" width="214" height="84" rx="14" fill="#fff" stroke="#111" stroke-width="5"/><text x="110" y="64" font-family="Consolas,'Courier New',monospace" font-size="52" font-weight="700" text-anchor="middle" fill="#111">${led(t)}</text></svg>`;}
+const wsPng={};
+function wsToPng(svg){if(wsPng[svg])return Promise.resolve(wsPng[svg]);return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width||400;c.height=img.height||400;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);wsPng[svg]=c.toDataURL("image/png");res(wsPng[svg]);};img.onerror=()=>res("");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});}
+/* each item: art = [{svg, w(relative 1 = full clock), cap}], sub = line under the number, blank / ans = answer line */
+function wsMake(k,used){
+  const uniq=f=>{let t,n=0;do{t=f();n++;}while(used.has(k+t)&&n<40);used.add(k+t);return t;};
+  const clk=(t,hands,cap)=>({svg:wsClockSVG(t,{hands,nums:WS.nums}),w:1,cap,t,hands}),dig=t=>({svg:wsDigSVG(t),w:.62,dig:true});
+  const HM="（　　）時（　　）分";
+  if(k==="hour"){const t=uniq(()=>T(rnd(1,12),0));return {k,art:[clk(t)],sub:"",blank:"（　　）時",ans:`${H(t)} 時`};}
+  if(k==="half"){const t=uniq(()=>T(rnd(1,12),30));return {k,art:[clk(t)],sub:"",blank:HM,ans:`${H(t)} 時 30 分（${H(t)} 點半）`};}
+  if(k==="min5"){const t=uniq(()=>T(rnd(1,12),pick([5,10,15,20,25,35,40,45,50,55])));return {k,art:[clk(t)],sub:"",blank:HM,ans:fmt(t)};}
+  if(k==="min1"){const t=uniq(()=>T(rnd(1,12),fishMinute()));return {k,art:[clk(t)],sub:"",blank:HM,ans:fmt(t)};}
+  if(k==="near"){const isN=Math.random()<.5;const t=uniq(()=>isN?T(rnd(1,12),rnd(50,59)):T(rnd(1,12),rnd(1,9)));const w=isN?`快要 ${H(t)%12+1} 時`:`${H(t)} 時多`;return {k,art:[clk(t)],sub:"",blank:"＿＿＿＿＿＿＿＿",ans:`${w}（${fmt(t)}）`};}
+  const anyM=()=>Math.random()<.5?5*rnd(0,11):(Math.random()<.4?rnd(1,9):fishMinute());
+  if(k==="draw"){const t=uniq(()=>T(rnd(1,12),anyM()));return {k,art:[clk(t,false)],keyArt:[clk(t,true)],sub:fmt(t),blank:"",ans:""};}
+  if(k==="toDig"){const t=uniq(()=>T(rnd(1,12),anyM()));return {k,art:[clk(t)],sub:"",blank:"＿＿＿ : ＿＿＿",ans:led(t)};}
+  if(k==="digRead"){const t=uniq(()=>T(rnd(1,12),anyM()));return {k,art:[dig(t)],sub:"",blank:HM,ans:fmt(t)};}
+  if(k==="digDraw"){const t=uniq(()=>T(rnd(1,12),anyM()));return {k,art:[dig(t),clk(t,false)],keyArt:[dig(t),clk(t,true)],sub:"",blank:"",ans:"",stack:true};}
+  if(k==="elapsed"){const a=uniq(()=>rnd(1,9)),d=rnd(1,4);const t1=T(a,0),t2=T(a+d,0);return {k,art:[Object.assign(clk(t1,true,"開始"),{w:.7}),Object.assign(clk(t2,true,"結束"),{w:.7})],sub:"",blank:"經過（　　）小時",ans:`經過 ${d} 小時`};}
+  if(k==="after"){const half=Math.random()<.3,t0=uniq(()=>half?T(rnd(1,11),0):T(rnd(1,10),pick([0,10,15,20,30,40,45]))),kk=half?0:rnd(1,3),t=half?t0+30:t0+60*kk;
+    return {k,art:[clk(t0)],sub:half?"再過 30 分鐘是幾時幾分？":`再過 ${kk} 小時是幾時幾分？`,blank:HM,ans:fmt(t)};}
+}
+function wsBuild(){const used=new Set();let items=[];WST.forEach(x=>{for(let i=0;i<(WS.counts[x.k]||0);i++)items.push(wsMake(x.k,used));});if(WS.mix)items=shuffle(items);items.forEach((it,i)=>it.no=i+1);return items;}
+function wsTotal(){return WST.reduce((a,x)=>a+(WS.counts[x.k]||0),0);}
+/* sizes in CSS px of an A4 page (794×1123 at 96 dpi) */
+function wsDims(){const cols=WS.cols,inner=794-96,cellW=(inner-10*(cols-1))/cols,S=cols===2?176:136;return {cols,cellW,S};}
+function wsItemH(it,S){let art=0;if(it.stack)art=S*.62*.42+8+S;else art=Math.max(...it.art.map(a=>a.dig?S*.62*.42:S*a.w+(a.cap?20:0)));return Math.round(8+26+art+34+16+(WS.mix?26:0)+(it.k==="after"&&WS.cols===3?24:0));}
+function wsLayout(items,key){const {cols,S}=wsDims();const blocks=[];
+  const meta=k=>WST.find(x=>x.k===k);
+  if(WS.mix){for(let i=0;i<items.length;i+=cols)blocks.push({row:items.slice(i,i+cols)});}
+  else{let gi=0;WST.forEach(x=>{const its=items.filter(it=>it.k===x.k);if(!its.length)return;blocks.push({h:`${cn(++gi)}、${x.nm}：${x.ins}`});for(let i=0;i<its.length;i+=cols)blocks.push({row:its.slice(i,i+cols)});});}
+  blocks.forEach(b=>{if(b.row)b.hgt=Math.max(...b.row.map(it=>wsItemH(it,S)))+10;else b.hgt=36;});
+  const pages=[];let cur=[],left=1123-80-112;
+  blocks.forEach((b,i)=>{const need=b.h&&blocks[i+1]?b.hgt+blocks[i+1].hgt:b.hgt;if(need>left&&cur.length){pages.push(cur);cur=[];left=1123-80;}cur.push(b);left-=b.hgt;});
+  if(cur.length)pages.push(cur);return pages;}
+function wsArtHTML(it,key){const {S}=wsDims();const art=key&&it.keyArt?it.keyArt:it.art;
+  const one=a=>{const w=Math.round(a.dig?S*a.w:S*a.w),h=Math.round(a.dig?w*90/220:w);return `<div>${`<img src="${wsPng[a.svg]||""}" width="${w}" height="${h}" alt="">`}${a.cap?`<div class="cap">${a.cap}</div>`:""}</div>`;};
+  return it.stack?`<div style="display:flex;flex-direction:column;align-items:center;gap:8px">${art.map(one).join("")}</div>`:art.map(one).join("");}
+function wsPagesHTML(key){if(!wsItems)return "";const {cols}=wsDims();const meta=k=>WST.find(x=>x.k===k);
+  return wsLayout(wsItems,key).map((pg,pi)=>`<div class="ws-page">${pi===0?`<div class="ws-title">${esc(WS.title)}${key?"（解答）":""}</div><div class="ws-name"><span>班級：＿＿＿＿</span><span>座號：＿＿＿</span><span>姓名：＿＿＿＿＿＿</span><span>日期：＿＿＿＿＿</span></div>`:""}
+  ${pg.map(b=>b.h?`<div class="ws-h">${esc(b.h)}</div>`:`<div class="ws-row" style="grid-template-columns:repeat(${cols},1fr);height:${b.hgt-10}px">${b.row.map(it=>{const sub=(WS.mix?meta(it.k).ins+" ":"")+it.sub;
+    const ans=key?(it.ans||(it.keyArt?"":"")):it.blank;return `<div class="ws-cell"><div class="ws-top"><b>(${it.no})</b> ${esc(sub)}</div><div class="ws-art">${wsArtHTML(it,key)}</div><div class="ws-blank ${key?"key":""}">${esc(ans)}</div></div>`;}).join("")}</div>`).join("")}</div>`).join("");}
+async function wsGenerate(){wsItems=wsBuild();const svgs=new Set();wsItems.forEach(it=>{it.art.concat(it.keyArt||[]).forEach(a=>svgs.add(a.svg));});await Promise.all([...svgs].map(wsToPng));wsMsg="";render();}
+function rSheet(){
+  const groups=[...new Set(WST.map(x=>x.g))];const chip=(on,act,attrs,txt)=>`<button class="chip ${on?"on":""}" data-act="${act}" ${attrs}>${txt}</button>`;
+  let h=`<div class="bar"><button class="icon-btn" data-act="ws-back" aria-label="回老師設定">↩</button><h2 style="font-size:28px">🖨️ 學習單</h2><div class="spacer"></div><span class="sub">共 <b class="num">${wsTotal()}</b> 題</span></div>
+  <div class="panel"><h3>1. 選題目類型和題數</h3><div class="wsset">${groups.map(g=>`<div class="wsgroup"><h4>${g}</h4>${WST.filter(x=>x.g===g).map(x=>{const n=WS.counts[x.k]||0;return `<div class="wsrow ${n?"on":""}"><span class="nm">${x.nm}</span><button data-act="ws-cnt" data-k="${x.k}" data-d="-1" aria-label="減少">−</button><span class="n">${n}</span><button data-act="ws-cnt" data-k="${x.k}" data-d="1" aria-label="增加">＋</button></div>`;}).join("")}</div>`).join("")}</div></div>
+  <div class="panel"><h3>2. 版面</h3>
+   <div class="field"><label for="ws-title">標題</label><input type="text" id="ws-title" value="${esc(WS.title)}" maxlength="30"></div>
+   <div class="field"><span class="lb">每列題數</span>${chip(WS.cols===2,"ws-cols",'data-v="2"',"2 題（鐘面大）")}${chip(WS.cols===3,"ws-cols",'data-v="3"',"3 題（題數多）")}</div>
+   <div class="field"><span class="lb">題目順序</span>${chip(!WS.mix,"ws-mix",'data-v="0"',"依類型分大題")}${chip(WS.mix,"ws-mix",'data-v="1"',"全部打散")}</div>
+   <div class="field"><span class="lb">鐘面外圈 1–60</span>${chip(!WS.nums,"ws-nums",'data-v="0"',"不加")}${chip(WS.nums,"ws-nums",'data-v="1"',"加上（給需要支持的學生）")}</div>
+   <div class="field"><span class="lb">解答頁</span>${chip(WS.key,"ws-key",'data-v="1"',"附在最後")}${chip(!WS.key,"ws-key",'data-v="0"',"不要")}</div></div>
+  <div class="panel"><h3>3. 產生和下載</h3><div class="bar"><button class="btn red" data-act="ws-gen">🎲 ${wsItems?"重新出題":"產生學習單"}</button>
+   ${wsItems?`<button class="btn go" data-act="ws-docx" ${wsBusy?"disabled":""}>⬇️ Word 檔</button><button class="btn go" data-act="ws-pdf" ${wsBusy?"disabled":""}>⬇️ PDF 檔</button><button class="btn small" data-act="ws-print">🖨️ 直接列印</button>`:""}</div>
+   ${wsBusy?`<div class="banner">${esc(wsBusy)}</div>`:""}${wsMsg?`<div class="banner">${esc(wsMsg)}</div>`:""}
+   <p class="note">改了題型或版面，請再按一次「${wsItems?"重新出題":"產生學習單"}」。Word 檔可以再自己修改；PDF 適合直接印。</p></div>`;
+  if(wsItems)h+=`<div class="wsout"><div class="wslabel">學生版</div>${wsPagesHTML(false)}${WS.key?`<div class="wslabel">解答</div>${wsPagesHTML(true)}`:""}</div>`;
+  return h;}
+const LIBS={docx:["https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js","https://unpkg.com/docx@8.5.0/build/index.umd.js"],h2c:["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"],jspdf:["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"]};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function needLib(k,ok){if(ok())return;for(const u of LIBS[k]){try{await loadScript(u);if(ok())return;}catch(e){}}throw new Error("lib");}
+async function saveFile(name,blob){
+  if(!STANDALONE){const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:name,data:blob});return;}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
+function wsFileName(ext){return (WS.title||"學習單").replace(/[\\/:*?"<>|]/g,"")+"."+ext;}
+async function wsExport(kind){
+  if(wsBusy)return;wsBusy=kind==="pdf"?"正在製作 PDF，請稍等…":"正在製作 Word 檔，請稍等…";wsMsg="";render();
+  try{const blob=kind==="pdf"?await wsPdf():await wsDocx();await saveFile(wsFileName(kind==="pdf"?"pdf":"docx"),blob);wsMsg=kind==="pdf"?"PDF 已下載。":"Word 檔已下載。";}
+  catch(e){const c=e&&e.code;wsMsg=c==="declined"?"已取消下載。":e&&e.message==="lib"?"載入匯出工具失敗，請確認網路連線後再試一次。":"下載失敗："+((e&&e.message)||"請再試一次")+"（如果是在 Notion 裡，請改用瀏覽器直接打開網站）";}
+  wsBusy="";render();}
+async function wsPdf(){await needLib("h2c",()=>typeof window.html2canvas==="function");await needLib("jspdf",()=>window.jspdf&&window.jspdf.jsPDF);
+  const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"});const pages=[...document.querySelectorAll(".ws-page")];
+  for(let i=0;i<pages.length;i++){const c=await window.html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297);}
+  return pdf.output("blob");}
+function b64bytes(u){const b=atob(u.split(",")[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function wsDocx(){await needLib("docx",()=>window.docx&&window.docx.Packer);
+  const X=window.docx,{cols,S}=wsDims(),meta=k=>WST.find(x=>x.k===k);const F="標楷體";
+  const R=(text,o)=>new X.TextRun(Object.assign({text,font:F},o||{}));
+  const img=(a,key)=>{const w=Math.round(a.dig?S*a.w:S*a.w*.9),h=Math.round(a.dig?w*90/220:w);return new X.ImageRun({data:b64bytes(wsPng[a.svg]),transformation:{width:w,height:h}});};
+  const B={style:X.BorderStyle.SINGLE,size:8,color:"9A9A9A"},NB={style:X.BorderStyle.NONE,size:0,color:"FFFFFF"};
+  const cell=(it,key)=>{if(!it)return new X.TableCell({children:[new X.Paragraph("")],borders:{top:NB,bottom:NB,left:NB,right:NB},width:{size:Math.floor(100/cols),type:X.WidthType.PERCENTAGE}});
+    const art=key&&it.keyArt?it.keyArt:it.art;const sub=(WS.mix?meta(it.k).ins+" ":"")+it.sub;const ps=[new X.Paragraph({children:[R(`(${it.no}) `,{bold:true,size:26}),R(sub,{size:26})],spacing:{after:80}})];
+    if(it.stack)art.forEach(a=>ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,children:[img(a)],spacing:{after:60}})));
+    else{const ch=[];art.forEach((a,i)=>{if(i)ch.push(R("　　"));ch.push(img(a));});ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,children:ch}));
+      if(art.some(a=>a.cap))ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,children:[R(art.map(a=>a.cap||"").join("　　　　　　"),{size:22})]}));}
+    const ans=key?it.ans:it.blank;ps.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,spacing:{before:120,after:80},children:[R(ans||" ",key?{size:28,bold:true,color:"D0021B"}:{size:28})]}));
+    return new X.TableCell({children:ps,borders:{top:B,bottom:B,left:B,right:B},margins:{top:100,bottom:100,left:120,right:120},width:{size:Math.floor(100/cols),type:X.WidthType.PERCENTAGE}});};
+  const body=key=>{const out=[new X.Paragraph({alignment:X.AlignmentType.CENTER,spacing:{after:160},children:[R(WS.title+(key?"（解答）":""),{bold:true,size:40})]}),
+      new X.Paragraph({spacing:{after:240},children:[R("班級：＿＿＿＿　　座號：＿＿＿　　姓名：＿＿＿＿＿＿　　日期：＿＿＿＿＿",{size:26})]})];
+    let rows=[];const flush=()=>{if(rows.length){out.push(new X.Table({rows,width:{size:100,type:X.WidthType.PERCENTAGE}}));out.push(new X.Paragraph({children:[R("",{size:12})]}));rows=[];}};
+    wsLayout(wsItems,key).forEach(pg=>pg.forEach(b=>{if(b.h){flush();out.push(new X.Paragraph({spacing:{before:160,after:100},keepNext:true,children:[R(b.h,{bold:true,size:28})]}));}
+      else{const cs=[];for(let i=0;i<cols;i++)cs.push(cell(b.row[i],key));rows.push(new X.TableRow({children:cs,cantSplit:true}));}}));
+    flush();return out;};
+  const props={page:{size:{width:11906,height:16838},margin:{top:850,bottom:850,left:850,right:850}}};
+  const sections=[{properties:props,children:body(false)}];if(WS.key)sections.push({properties:props,children:body(true)});
+  return await X.Packer.toBlob(new X.Document({creator:"時鐘夜市",title:WS.title,styles:{default:{document:{run:{font:F}}}},sections}));}
+function wsAct(a,el){
+  const ti=document.getElementById("ws-title");if(ti)WS.title=ti.value.trim()||"幾時幾分 學習單";
+  switch(a){
+    case "ws-back":wsSave();go("teacher");return;
+    case "ws-cnt":{const k=el.dataset.k;WS.counts[k]=Math.max(0,Math.min(12,(WS.counts[k]||0)+(+el.dataset.d)));break;}
+    case "ws-cols":WS.cols=+el.dataset.v;if(wsItems){wsSave();render();return;}break;
+    case "ws-mix":WS.mix=el.dataset.v==="1";if(wsItems){wsItems=WS.mix?shuffle(wsItems):WST.flatMap(x=>wsItems.filter(it=>it.k===x.k));wsItems.forEach((it,i)=>it.no=i+1);}break;
+    case "ws-nums":WS.nums=el.dataset.v==="1";break;
+    case "ws-key":WS.key=el.dataset.v==="1";break;
+    case "ws-gen":if(!wsTotal()){wsMsg="請至少選 1 題。";render();return;}wsSave();sfx.tap();wsGenerate();return;
+    case "ws-docx":wsSave();wsExport("docx");return;
+    case "ws-pdf":wsSave();wsExport("pdf");return;
+    case "ws-print":try{window.print();}catch(e){wsMsg="這個畫面不能直接列印，請改用「下載 PDF」。";render();}return;
+    default:return;
+  }
+  wsSave();render();}
+
 /* ---------- finish ---------- */
 function finish(){
   const st=stu(),p=pg();const ok=cur.res.filter(Boolean).length,total=cur.res.length,a=ok/total;
@@ -1006,7 +1180,7 @@ app.addEventListener("click",e=>{
     case "next":nextQ();break;
     case "stamp":{const f=cur.result.choices[+el.dataset.i];cur.result.picked=f;pg().stamps.push({ic:f.ic,nm:f.nm});saveP();sfx.ok();burst(60);render();if(cur.result.dojo)setTimeout(()=>{sfx.win();burst(160);},300);break;}
     case "again":start(cur.stall);break;
-    default:if(isTeacher)teacherAct(a,el);
+    default:if(isTeacher){if(a.startsWith("ws-"))wsAct(a,el);else teacherAct(a,el);}
   }
 });
 
@@ -1032,6 +1206,7 @@ function rTeacher(){
     <div class="bar"><button class="btn small red" data-act="t-qrbig">🔍 放大給全班掃</button><button class="btn small" data-act="t-copyurl">複製網址</button></div>
     ${STANDALONE?"":`<span class="note">第一次使用前，請在這個頁面右上角「分享」選單，設成「知道連結的任何人」都能開啟，沒有 Claude 帳號的學生平板才打得開。</span>`}</div></div>`:""}
   </div>
+  <div class="panel"><h3>🖨️ 學習單</h3><div class="bar"><button class="btn red" data-act="t-sheet">製作學習單（Word／PDF）</button><span class="note">選題型和題數，自動出題，可附解答。</span></div></div>
   <div class="tabs">${D.students.map((s,i)=>chip(i===teacherTab,"t-tab",`data-i="${i}"`,esc(s.avatar)+" "+esc(s.name))).join("")}<button class="chip" data-act="t-add">＋ 新增學生</button></div>`;
   if(!st)return h+`<div class="panel">還沒有學生，按「＋ 新增學生」。</div>`;
   h+=`<div class="panel"><h3>基本資料</h3>
@@ -1113,6 +1288,7 @@ function teacherAct(a,el){
   switch(a){
     case "t-publish":publishCfg();return;
     case "t-download":downloadCfg();return;
+    case "t-sheet":go("sheet");return;
     case "t-revert":D=clone(CFG);D.basedOn=CFG.rev;delete D.publishedAt;delete D.rev;teacherTab=0;break;
     case "t-qrbig":sheet=qrSheet();render();return;
     case "t-copyurl":try{navigator.clipboard.writeText(SHARE_URL).then(()=>talk("網址已複製！",true),()=>talk("請長按網址複製"));}catch(_){talk("請長按網址複製");}return;
@@ -1152,4 +1328,5 @@ talk("歡迎來到時鐘夜市！我是燈燈～");
 detectTeacher();
 })();
 </script>
+
 </body></html>
